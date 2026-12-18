@@ -16,9 +16,10 @@ jobs:
   macos:
     name: macOS (universal x86_64 + arm64)
     # macos-14 runners are retired ("configuration not supported") and
-    # macos-latest jobs kept timing out waiting for a runner, so pin macos-15.
-    # The build targets macOS 12.7.6 explicitly, so the runner OS doesn't matter.
-    runs-on: macos-15
+    # macos-latest and macos-15 jobs kept timing out waiting for a runner, so
+    # pin macos-26. The build targets macOS 12.7.6 explicitly, so the runner OS
+    # doesn't matter.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
 
