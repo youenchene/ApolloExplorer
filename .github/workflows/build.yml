@@ -246,13 +246,21 @@ jobs:
       contents: write
     steps:
       # v8 is required to download artifacts uploaded with `archive: false`.
+      # skip-decompress: otherwise v8 unzips each package and the release gets
+      # every loose file (Qt frameworks, DLLs...) instead of the four packages.
       - uses: actions/download-artifact@v8
         with:
           path: artifacts
           merge-multiple: true
+          skip-decompress: true
 
       - run: ls -laR artifacts
 
       - uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/**/*
+          fail_on_unmatched_files: true
+          files: |
+            artifacts/ApolloExplorer-macOS-universal.zip
+            artifacts/ApolloExplorer-Linux-x86_64.tar.gz
+            artifacts/ApolloExplorer-Windows-x86_64.zip
+            artifacts/ApolloExplorer-Amiga-m68k.zip
