@@ -8,7 +8,9 @@ on:
   workflow_dispatch:
 
 env:
-  QT_VERSION: "6.11.1"
+  # 6.11.2+ fixes QTBUG-147602: on macOS 27.2, QImage::toCGImage() passes a
+  # dangling colour space to CGImageCreate and the app crashes at launch.
+  QT_VERSION: "6.11.3"
 
 jobs:
   macos:
