@@ -164,12 +164,10 @@ jobs:
           archive: false
 
   amiga:
-    name: Amiga server (m68k, experimental)
+    name: Amiga server (m68k)
     runs-on: ubuntu-latest
-    # Best-effort: this cross-toolchain isn't officially supported by upstream
-    # and hasn't been verified against real hardware/emulator yet. A failure
-    # here must not block the desktop-client release.
-    continue-on-error: true
+    # Required: the Amiga server is the key component (the desktop clients are
+    # useless without it), so a failure here must block the release.
     steps:
       - uses: actions/checkout@v4
 
